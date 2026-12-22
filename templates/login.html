@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Flask IAM</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f2f5f9; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+    .card { background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 3px 12px rgba(0,0,0,0.1); width: 320px; }
+    h1 { font-size: 1.3rem; margin: 0 0 16px; color: #1f4e79; }
+    label { display: block; font-size: 0.9rem; margin-top: 10px; }
+    input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 5px; }
+    button { width: 100%; padding: 10px; margin-top: 16px; background: #1f4e79; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
+    .error { color: #c0392b; font-size: 0.85rem; margin-top: 10px; }
+    .hint { font-size: 0.78rem; color: #555; margin-top: 14px; border-top: 1px solid #eee; padding-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Login</h1>
+    <form method="POST" action="/login">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" placeholder="admin or student" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter password" required>
+
+      <button type="submit">Sign In</button>
+    </form>
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+    <div class="hint">
+      Demo accounts:<br>
+      Admin: <code>admin / admin123</code><br>
+      User: <code>student / student123</code>
+    </div>
+  </div>
+</body>
+</html>

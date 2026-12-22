@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Flask IAM</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f2f5f9; padding: 40px 16px; margin: 0; }
+    .card { max-width: 500px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 3px 12px rgba(0,0,0,0.1); }
+    h1 { color: #1f4e79; margin-top: 0; }
+    a { display: inline-block; margin-right: 12px; margin-top: 12px; color: #1f4e79; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Welcome, {{ username }}!</h1>
+    <p>You are logged in with role: <strong>{{ role }}</strong>.</p>
+    <p>This route is protected by session-based authentication.</p>
+    <a href="/admin">Go to Admin Panel</a>
+    <a href="/logout">Logout</a>
+  </div>
+</body>
+</html>
